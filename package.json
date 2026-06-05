@@ -1,0 +1,11 @@
+{
+  "name": "sideinsight-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "tdesign-icons-web-components": "^0.3.4"
+  }
+}

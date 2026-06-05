@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SideInsight MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./vendor/tdesign-icons/esm/svg-sprite/index.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="workspace">
+        <section class="canvas-wrap">
+          <div id="canvas-viewport" class="canvas-viewport" tabindex="0">
+            <div id="canvas-stage" class="canvas-stage">
+              <div id="canvas-scene" class="canvas-scene">
+                <div id="canvas-surface" class="canvas-surface"></div>
+                <canvas id="draw-layer" class="draw-layer" width="2200" height="1400"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="dock overlay">
+            <div class="toolbar">
+              <button class="tool-button icon-button" data-action="add-note" aria-label="增加标签" title="增加标签">
+                <t-icon name="sticky-note" aria-hidden="true"></t-icon>
+              </button>
+              <button class="tool-button icon-button" data-action="add-text" aria-label="放入文本" title="放入文本">
+                <t-icon name="text" aria-hidden="true"></t-icon>
+              </button>
+              <button class="tool-button icon-button" data-action="add-code" aria-label="放入代码" title="放入代码">
+                <t-icon name="code" aria-hidden="true"></t-icon>
+              </button>
+              <label class="tool-button upload-button icon-button" aria-label="放入截图" title="放入截图">
+                <input class="image-input" type="file" accept="image/*" hidden />
+                <t-icon name="image" aria-hidden="true"></t-icon>
+              </label>
+              <button class="tool-button ghost icon-button" data-action="tool-pen" aria-label="画笔" title="画笔">
+                <t-icon name="pen" aria-hidden="true"></t-icon>
+              </button>
+              <button class="tool-button ghost icon-button" data-action="tool-eraser" aria-label="橡皮擦" title="橡皮擦">
+                <t-icon name="clear" aria-hidden="true"></t-icon>
+              </button>
+              <button class="tool-button ghost icon-button" data-action="seed-demo" aria-label="示例内容" title="示例内容">
+                <t-icon name="layers" aria-hidden="true"></t-icon>
+              </button>
+              <button class="tool-button ghost icon-button" data-action="reset-board" aria-label="清空画布" title="清空画布">
+                <t-icon name="delete" aria-hidden="true"></t-icon>
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-header floating">
+            <div class="toolbar-meta">
+              <div class="zoom-controls">
+                <button class="zoom-button" type="button" data-action="zoom-out" aria-label="缩小">-</button>
+                <button class="zoom-readout" type="button" data-action="zoom-reset" aria-label="重置缩放">100%</button>
+                <button class="zoom-button" type="button" data-action="zoom-in" aria-label="放大">+</button>
+              </div>
+              <span class="meta-chip">MVP</span>
+              <span class="meta-chip quiet">Standalone web</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="capture-dialog" class="capture-dialog">
+      <form id="capture-form" method="dialog">
+        <div class="dialog-header">
+          <p class="eyebrow" id="dialog-eyebrow">Capture</p>
+          <h3 id="dialog-title">新增内容</h3>
+        </div>
+        <label class="field">
+          <span>内容</span>
+          <textarea id="content-input" name="content" rows="8" placeholder=""></textarea>
+        </label>
+        <label class="field">
+          <span>来源说明</span>
+          <input id="source-input" name="source" type="text" placeholder="例如：来自当前 agent 对话区" />
+        </label>
+        <label class="field">
+          <span>备注位</span>
+          <input id="note-input" name="note" type="text" placeholder="先空着也可以" />
+        </label>
+        <menu class="dialog-actions">
+          <button type="button" class="tool-button ghost" data-action="close-dialog">取消</button>
+          <button type="submit" class="tool-button">生成临时 cluster</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <template id="cluster-template">
+      <article class="cluster-card">
+        <div class="cluster-note" contenteditable="true" spellcheck="false"></div>
+        <div class="cluster-toolbar">
+          <button class="cluster-toolbar-button cluster-delete" type="button" aria-label="删除卡片" title="删除卡片">
+            <t-icon name="delete" aria-hidden="true"></t-icon>
+          </button>
+        </div>
+        <span class="cluster-handle cluster-handle-left" aria-hidden="true"></span>
+        <span class="cluster-handle cluster-handle-right" aria-hidden="true"></span>
+        <div class="cluster-body"></div>
+      </article>
+    </template>
+
+    <template id="sticky-note-template">
+      <article class="sticky-note">
+        <div class="sticky-note-body">
+          <div class="sticky-note-content" tabindex="0">双击编辑标签</div>
+        </div>
+        <button class="sticky-resize" type="button" aria-label="缩放标签"></button>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
